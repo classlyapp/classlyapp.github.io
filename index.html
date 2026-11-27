@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classly - Ders Programı, Görev Yönetimi & Pomodoro Asistanı</title>
+  <meta name="description" content="Classly ile ders programını düzenle, görevlerini takip et ve Pomodoro tekniği ile odaklanarak başarıya ulaş. Tüm verilerin cihazında güvende.">
+  <meta name="keywords" content="ders programı, okul uygulaması, görev takibi, pomodoro zamanlayıcı, ders çalışma asistanı, classly">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="icon" type="image/png" href="app-icon.png">
+</head>
+<body>
+
+  <!-- Ambient Light Effects -->
+  <div class="ambient-bg">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="./index.html" class="brand">
+        <div class="brand-icon"><img src="app-icon.png" alt="Classly" width="38" height="38" style="width: 38px; height: 38px; border-radius: 10px; object-fit: cover; display: block;"></div>
+        <span class="brand-name">Classly</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Menü">☰</button>
+
+      <ul class="nav-links">
+        <li><a href="#features" class="nav-link">Özellikler</a></li>
+        <li><a href="#pomodoro" class="nav-link">Odak Modu</a></li>
+        <li><a href="#faq" class="nav-link">SSS</a></li>
+        <li><a href="./privacy.html" class="nav-link">Gizlilik Politikası</a></li>
+        <li><a href="./terms.html" class="nav-link">Kullanım Koşulları</a></li>
+        <li><a href="#download" class="btn-primary">İndir</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span>✨ Akıllı Ders & Odaklanma Asistanı</span>
+      </div>
+
+      <h1 class="hero-title">
+        Derslerini Planla, Görevlerini Yönet, <span class="text-gradient">Başarıya Odaklan</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Classly; haftalık ders programını düzenlemeni, sınav ve ödevlerini zamanında tamamlamanı ve Pomodoro tekniğiyle kesintisiz çalışmanı sağlar. Yerel veri güvenliğiyle tamamen senin kontrolünde.
+      </p>
+
+      <div class="hero-actions" id="download">
+        <a href="#" class="btn-primary" onclick="alert('App Store çok yakında yayında!')">
+          <span> App Store'dan İndir</span>
+        </a>
+        <a href="#" class="btn-secondary" onclick="alert('Google Play Store çok yakında yayında!')">
+          <span>▶ Google Play'den Edinin</span>
+        </a>
+      </div>
+
+      <!-- App Mockup Card -->
+      <div class="mockup-wrapper">
+        <div class="mockup-card">
+          <div class="mockup-screen">
+            <div class="app-header">
+              <h4>📅 Bugünün Programı</h4>
+              <span class="app-badge">Çarşamba</span>
+            </div>
+
+            <div class="schedule-item">
+              <div class="item-info">
+                <h5>Matematik II</h5>
+                <p>A Blok 101 • Prof. Dr. Yılmaz</p>
+              </div>
+              <span class="time-tag">09:00 - 10:30</span>
+            </div>
+
+            <div class="schedule-item item-green">
+              <div class="item-info">
+                <h5>Fizik Laboratuvarı</h5>
+                <p>B Blok Lab 3 • Öğr. Gör. Demir</p>
+              </div>
+              <span class="time-tag">11:00 - 12:30</span>
+            </div>
+
+            <div class="schedule-item item-purple">
+              <div class="item-info">
+                <h5>Yazılım Mühendisliği</h5>
+                <p>C Blok Amfi 2</p>
+              </div>
+              <span class="time-tag">14:00 - 16:00</span>
+            </div>
+          </div>
+
+          <div class="mockup-screen">
+            <div class="app-header">
+              <h4>✅ Öncelikli Görevler</h4>
+              <span class="app-badge" style="background: #10B981;">3 Aktif</span>
+            </div>
+
+            <div class="schedule-item item-purple">
+              <div class="item-info">
+                <h5>Proje Sunumu Hazırla</h5>
+                <p>Kategori: Proje • Süre: Yarın 17:00</p>
+              </div>
+              <span class="time-tag">⚡ Yüksek</span>
+            </div>
+
+            <div class="schedule-item">
+              <div class="item-info">
+                <h5>Fizik Sayfa 42-50 Okuması</h5>
+                <p>Kategori: Okuma • Süre: Cuma</p>
+              </div>
+              <span class="time-tag">📖 Okuma</span>
+            </div>
+
+            <div class="schedule-item item-green">
+              <div class="item-info">
+                <h5>Matematik Vize Çalışması</h5>
+                <p>Kategori: Sınav • Süre: Haftaya</p>
+              </div>
+              <span class="time-tag">🎯 Sınav</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Neden Classly?</span>
+        <h2 class="section-title">Öğrenciler İçin Tasarlanmış En Güçlü Özellikler</h2>
+        <p class="section-desc">Karmaşık menüler yok. İhtiyacın olan her şey sade, hızlı ve şık bir arayüzde elinin altında.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3>Ders Programı</h3>
+          <p>Haftalık derslerini sınıf, derslik ve öğretmen detaylarıyla kayıt et. Günlük ve haftalık görünümlerle dersini asla kaçırma.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">✅</div>
+          <h3>Görev & Ödev Yönetimi</h3>
+          <p>Ödev, proje, sınav ve okuma görevlerini kategorilere ayır. Detaylar ekle, son teslim tarihlerini takip et ve tamamladıkça işaretle.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⏱️</div>
+          <h3>Pomodoro Zamanlayıcı</h3>
+          <p>Verimli çalışma için 25 dakikalık odak seansları ve mola süreleri. Zihnini diri tut, ertelemeyi sonlandır.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>%100 Yerel & Gizli</h3>
+          <p>Verilerin yalnızca senin telefonunda saklanır. Üyelik veya sunucuya veri aktarımı gerekmez, gizliliğin tam güvendedir.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌙</div>
+          <h3>Koyu ve Açık Tema</h3>
+          <p>Göz yormayan modern karanlık mod ve aydınlık tema desteği. Gece ve gündüz çalışmalarında kusursuz konfor.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>Çoklu Dil Desteği</h3>
+          <p>Türkçe, İngilizce, Almanca, Fransızca ve Arapça dil seçenekleriyle Classly senin dilinde konuşur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Pomodoro Demo Section -->
+  <section class="pomodoro-widget-section" id="pomodoro">
+    <div class="container">
+      <div class="widget-card">
+        <div>
+          <span class="section-tag">İnteraktif Deneyim</span>
+          <h2 class="section-title" style="margin-bottom: 20px;">Pomodoro Tekniği İle Çalışma Gücünü Katla</h2>
+          <p class="section-desc" style="margin-bottom: 28px;">
+            Araştırmalar, 25 dakika odaklanmış çalışma ve 5 dakika kısa molanın zihinsel yorgunluğu azalttığını gösteriyor. Classly Pomodoro aracıyla hemen dene!
+          </p>
+          <a href="#download" class="btn-primary">Uygulamada Deneyimle</a>
+        </div>
+
+        <div class="timer-display">
+          <div class="timer-mode">🧠 ODAKLANMA SEANSI</div>
+          <div class="timer-clock" id="demo-timer-clock">25:00</div>
+          <div class="timer-controls">
+            <button class="btn-timer" id="demo-btn-start">Başlat</button>
+            <button class="btn-timer-reset" id="demo-btn-reset">Sıfırla</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Merak Edilenler</span>
+        <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Classly ücretli mi?</span>
+            <span class="faq-icon">▾</span>
+          </button>
+          <div class="faq-answer">
+            Classly uygulamasının temel tüm özellikleri (Ders Programı, Görev Yönetimi, Pomodoro) ücretsiz olarak kullanılabilir. İsteğe bağlı gelişmiş temalar ve premium avantajlar için uygulama içi seçenekler mevcuttur.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Verilerim bir sunucuya yükleniyor mu?</span>
+            <span class="faq-icon">▾</span>
+          </button>
+          <div class="faq-answer">
+            Hayır. Classly gizlilik odaklı bir uygulamadır. Oluşturduğunuz ders programı, görevler ve kişisel ayarlar yalnızca cihazınızın yerel hafızasında (AsyncStorage) saklanır.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Hesap veya üyelik açmam gerekiyor mu?</span>
+            <span class="faq-icon">▾</span>
+          </button>
+          <div class="faq-answer">
+            Hayır, Classly'yi indirdiğiniz anda herhangi bir e-posta veya kayıt formu doldurmadan hemen kullanmaya başlayabilirsiniz.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Hangi platformlarda kullanılabilir?</span>
+            <span class="faq-icon">▾</span>
+          </button>
+          <div class="faq-answer">
+            Classly hem iOS (iPhone / iPad) hem de Android cihazlarla tam uyumludur.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <a href="./index.html" class="brand">
+            <div class="brand-icon"><img src="app-icon.png" alt="Classly" width="38" height="38" style="width: 38px; height: 38px; border-radius: 10px; object-fit: cover; display: block;"></div>
+            <span class="brand-name">Classly</span>
+          </a>
+          <p>Öğrenciler için geliştirilmiş ders programı, görev takip ve Pomodoro odaklanma asistanı.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hızlı Bağlantılar</h4>
+          <ul>
+            <li><a href="#features">Özellikler</a></li>
+            <li><a href="#pomodoro">Pomodoro</a></li>
+            <li><a href="#faq">Sıkça Sorulan Sorular</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Yasal & İletişim</h4>
+          <ul>
+            <li><a href="./privacy.html">Gizlilik Politikası</a></li>
+            <li><a href="./terms.html">Kullanım Koşulları</a></li>
+            <li><a href="mailto:contact@classlyapp.github.io">contact@classlyapp.github.io</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> Classly (classlyapp.github.io). Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
