@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Classly - Ders Programı, Görev Yönetimi & Pomodoro Asistanı</title>
-  <meta name="description" content="Classly ile ders programını düzenle, görevlerini takip et ve Pomodoro tekniği ile odaklanarak başarıya ulaş. Tüm verilerin cihazında güvende.">
-  <meta name="keywords" content="ders programı, okul uygulaması, görev takibi, pomodoro zamanlayıcı, ders çalışma asistanı, classly">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <link rel="icon" type="image/png" href="app-icon.png">
+  <title>Classly — Öğrenciler İçin Minimal & Modern Çalışma Alanı</title>
+  <meta name="description" content="Classly ile haftalık ders programını düzenle, ödev ve sınavlarını takip et, Pomodoro tekniği ve pastel temalarla odaklanarak başarıya ulaş.">
+  <meta name="keywords" content="ders programı, okul uygulaması, ödev takibi, pomodoro odak modu, öğrenci ajandası, haftalık ders çizelgesi, classly">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/app-icon-256.png">
+  <link rel="stylesheet" href="styles.css?v=2026">
 </head>
 <body>
 
-  <!-- Ambient Light Effects -->
+  <!-- Ambient Light Blobs -->
   <div class="ambient-bg">
     <div class="ambient-blob blob-1"></div>
     <div class="ambient-blob blob-2"></div>
@@ -19,10 +20,12 @@
   </div>
 
   <!-- Navbar -->
-  <header class="navbar">
-    <div class="container nav-container">
+  <div class="navbar-wrapper">
+    <header class="navbar">
       <a href="./index.html" class="brand">
-        <div class="brand-icon"><img src="app-icon.png" alt="Classly" width="38" height="38" style="width: 38px; height: 38px; border-radius: 10px; object-fit: cover; display: block;"></div>
+        <div class="brand-icon">
+          <img src="assets/app-icon-256.png" alt="Classly İkon" width="40" height="40">
+        </div>
         <span class="brand-name">Classly</span>
       </a>
 
@@ -30,20 +33,25 @@
 
       <ul class="nav-links">
         <li><a href="#features" class="nav-link">Özellikler</a></li>
-        <li><a href="#pomodoro" class="nav-link">Odak Modu</a></li>
+        <li><a href="#showcase" class="nav-link">Ekranlar</a></li>
         <li><a href="#faq" class="nav-link">SSS</a></li>
-        <li><a href="./privacy.html" class="nav-link">Gizlilik Politikası</a></li>
-        <li><a href="./terms.html" class="nav-link">Kullanım Koşulları</a></li>
-        <li><a href="#download" class="btn-primary">İndir</a></li>
+        <li><a href="./privacy.html" class="nav-link">Gizlilik</a></li>
+        <li><a href="./terms.html" class="nav-link">Koşullar</a></li>
+        <li>
+          <a href="https://apps.apple.com/app/id6814609958" target="_blank" rel="noopener" class="btn-nav-download">
+            <span> App Store</span>
+          </a>
+        </li>
       </ul>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-      <div class="hero-badge">
-        <span>✨ Akıllı Ders & Odaklanma Asistanı</span>
+      <div class="hero-pill">
+        <span class="sparkle">✨</span>
+        <span>2026 Tasarımı · Sade, Modern ve Odaklı</span>
       </div>
 
       <h1 class="hero-title">
@@ -51,80 +59,72 @@
       </h1>
 
       <p class="hero-subtitle">
-        Classly; haftalık ders programını düzenlemeni, sınav ve ödevlerini zamanında tamamlamanı ve Pomodoro tekniğiyle kesintisiz çalışmanı sağlar. Yerel veri güvenliğiyle tamamen senin kontrolünde.
+        Classly; günlük ve haftalık ders programını organize etmeni, ödevlerini teslim tarihlerine göre takip etmeni ve Pomodoro tekniğiyle dikkatin dağılmadan çalışmanı sağlayan zarif çalışma alanın.
       </p>
 
-      <div class="hero-actions" id="download">
-        <a href="#" class="btn-primary" onclick="alert('App Store çok yakında yayında!')">
-          <span> App Store'dan İndir</span>
+      <div class="hero-actions">
+        <a href="https://apps.apple.com/app/id6814609958" target="_blank" rel="noopener" class="btn-appstore">
+          <svg viewBox="0 0 170 170">
+            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.73-7.98-12.09-14.7-5.99-9.23-10.6-19.78-13.82-31.63-3.23-11.85-4.84-23.01-4.84-33.48 0-14.54 3.42-26.68 10.27-36.42 6.85-9.74 15.54-14.73 26.07-14.97 4.9.11 10.42 1.34 16.56 3.69 6.13 2.34 10.09 3.57 11.88 3.69 1.48-.12 5.57-1.38 12.27-3.79 6.7-2.4 12.04-3.5 16.03-3.3 11.64.67 21.1 4.7 28.38 12.09-10.01 6.13-14.88 14.56-14.61 25.29.28 8.7 3.6 15.93 9.96 21.69 6.37 5.76 13.9 9.07 22.59 9.93-2.09 6.19-4.7 12.23-7.83 18.12zM119.22 33.3c0-7.39 2.65-14.28 7.95-20.67 5.3-6.39 11.95-10.44 19.95-12.15.22 1.25.33 2.37.33 3.35 0 7.39-2.73 14.33-8.19 20.82-5.46 6.49-12.25 10.39-20.37 11.7-.1-.98-.16-1.99-.16-3.05z"/>
+          </svg>
+          <span>App Store'dan İndir</span>
         </a>
-        <a href="#" class="btn-secondary" onclick="alert('Google Play Store çok yakında yayında!')">
-          <span>▶ Google Play'den Edinin</span>
+        <a href="#features" class="btn-secondary">
+          <span>Özellikleri Keşfet ↓</span>
         </a>
       </div>
 
-      <!-- App Mockup Card -->
-      <div class="mockup-wrapper">
-        <div class="mockup-card">
-          <div class="mockup-screen">
-            <div class="app-header">
-              <h4>📅 Bugünün Programı</h4>
-              <span class="app-badge">Çarşamba</span>
-            </div>
+      <!-- Interactive Phone Showcase -->
+      <div class="showcase-section" id="showcase">
+        <div class="showcase-nav">
+          <button class="tab-btn active" data-tab="schedule">📅 Günlük Program</button>
+          <button class="tab-btn" data-tab="weekly">📊 Haftalık Çizelge</button>
+          <button class="tab-btn" data-tab="tasks">✅ Görev & Ödev</button>
+          <button class="tab-btn" data-tab="pomodoro">⏱️ Pomodoro Odak</button>
+          <button class="tab-btn" data-tab="appearance">🎨 Pastel Temalar</button>
+        </div>
 
-            <div class="schedule-item">
-              <div class="item-info">
-                <h5>Matematik II</h5>
-                <p>A Blok 101 • Prof. Dr. Yılmaz</p>
+        <div class="phone-showcase-container">
+          <!-- Left Floating Badges -->
+          <div class="showcase-badges left">
+            <div class="feature-pill-badge">
+              <div class="badge-icon" style="background: var(--pastel-amber-bg); color: var(--pastel-amber);">📅</div>
+              <div class="badge-text">
+                <h6>Akıllı Ders Saati</h6>
+                <p>O anki ve sıradaki dersi otomatik vurgular</p>
               </div>
-              <span class="time-tag">09:00 - 10:30</span>
             </div>
-
-            <div class="schedule-item item-green">
-              <div class="item-info">
-                <h5>Fizik Laboratuvarı</h5>
-                <p>B Blok Lab 3 • Öğr. Gör. Demir</p>
+            <div class="feature-pill-badge">
+              <div class="badge-icon" style="background: var(--pastel-sage-bg); color: var(--pastel-sage);">✅</div>
+              <div class="badge-text">
+                <h6>Ödev Takibi</h6>
+                <p>Renk kodlu teslim tarihleri ve sınavlar</p>
               </div>
-              <span class="time-tag">11:00 - 12:30</span>
-            </div>
-
-            <div class="schedule-item item-purple">
-              <div class="item-info">
-                <h5>Yazılım Mühendisliği</h5>
-                <p>C Blok Amfi 2</p>
-              </div>
-              <span class="time-tag">14:00 - 16:00</span>
             </div>
           </div>
 
-          <div class="mockup-screen">
-            <div class="app-header">
-              <h4>✅ Öncelikli Görevler</h4>
-              <span class="app-badge" style="background: #10B981;">3 Aktif</span>
+          <!-- Phone Frame -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img id="phone-screen-img" src="assets/screenshots/01_schedule.png" alt="Classly Uygulama Ekranı">
             </div>
+          </div>
 
-            <div class="schedule-item item-purple">
-              <div class="item-info">
-                <h5>Proje Sunumu Hazırla</h5>
-                <p>Kategori: Proje • Süre: Yarın 17:00</p>
+          <!-- Right Floating Badges -->
+          <div class="showcase-badges right">
+            <div class="feature-pill-badge">
+              <div class="badge-icon" style="background: var(--primary-light); color: var(--primary);">⏱️</div>
+              <div class="badge-text">
+                <h6>Pomodoro Sayacı</h6>
+                <p>Özelleştirilebilir çalışma ve mola seansları</p>
               </div>
-              <span class="time-tag">⚡ Yüksek</span>
             </div>
-
-            <div class="schedule-item">
-              <div class="item-info">
-                <h5>Fizik Sayfa 42-50 Okuması</h5>
-                <p>Kategori: Okuma • Süre: Cuma</p>
+            <div class="feature-pill-badge">
+              <div class="badge-icon" style="background: var(--pastel-lavender-bg); color: var(--pastel-lavender);">🎨</div>
+              <div class="badge-text">
+                <h6>10 Pastel Tema</h6>
+                <p>Göz yormayan açık ve koyu mod desteği</p>
               </div>
-              <span class="time-tag">📖 Okuma</span>
-            </div>
-
-            <div class="schedule-item item-green">
-              <div class="item-info">
-                <h5>Matematik Vize Çalışması</h5>
-                <p>Kategori: Sınav • Süre: Haftaya</p>
-              </div>
-              <span class="time-tag">🎯 Sınav</span>
             </div>
           </div>
         </div>
@@ -133,126 +133,118 @@
     </div>
   </section>
 
-  <!-- Features Section -->
-  <section class="features" id="features">
+  <!-- Features Grid Section -->
+  <section class="section" id="features">
     <div class="container">
-      <div class="section-header">
+      <div class="section-head">
         <span class="section-tag">Neden Classly?</span>
-        <h2 class="section-title">Öğrenciler İçin Tasarlanmış En Güçlü Özellikler</h2>
-        <p class="section-desc">Karmaşık menüler yok. İhtiyacın olan her şey sade, hızlı ve şık bir arayüzde elinin altında.</p>
+        <h2 class="section-title">Eğitim Hayatını Kolaylaştıran Modern Özellikler</h2>
+        <p class="section-desc">Karmaşık ayarlar veya dikkat dağıtıcı reklamlar yok. İhtiyacınız olan her şey sade ve akıcı bir arayüzde bir arada.</p>
       </div>
 
       <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">📅</div>
-          <h3>Ders Programı</h3>
-          <p>Haftalık derslerini sınıf, derslik ve öğretmen detaylarıyla kayıt et. Günlük ve haftalık görünümlerle dersini asla kaçırma.</p>
+        <div class="feature-box">
+          <div class="f-icon-box" style="background: var(--primary-light); color: var(--primary);">📅</div>
+          <h3>Akıllı Ders Programı</h3>
+          <p>Günlük ve haftalık ders çizelgenizi oluşturun. Derslik, öğretmen ve saat bilgilerini tek bakışta görün.</p>
         </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">✅</div>
+        <div class="feature-box">
+          <div class="f-icon-box" style="background: var(--pastel-sky-bg); color: var(--pastel-sky);">📊</div>
+          <h3>Haftalık Zaman Çizelgesi</h3>
+          <p>Pazartesiden pazara tüm haftalık ders ve etkinlik yoğunluğunuzu renkli bloklarla tek ekranda inceleyin.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon-box" style="background: var(--pastel-sage-bg); color: var(--pastel-sage);">⏱️</div>
+          <h3>Pomodoro Odak Modu</h3>
+          <p>Kanıtlanmış çalışma aralıklarıyla odaklanın. Dinlenme sürelerini özelleştirin ve çalışma veriminizi zirveye taşıyın.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon-box" style="background: var(--pastel-amber-bg); color: var(--pastel-amber);">✅</div>
           <h3>Görev & Ödev Yönetimi</h3>
-          <p>Ödev, proje, sınav ve okuma görevlerini kategorilere ayır. Detaylar ekle, son teslim tarihlerini takip et ve tamamladıkça işaretle.</p>
+          <p>Teslim tarihleri, öncelik etiketleri ve ders kategorileriyle hiçbir sınavı ya da dönem ödevini kaçırmayın.</p>
         </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">⏱️</div>
-          <h3>Pomodoro Zamanlayıcı</h3>
-          <p>Verimli çalışma için 25 dakikalık odak seansları ve mola süreleri. Zihnini diri tut, ertelemeyi sonlandır.</p>
+        <div class="feature-box">
+          <div class="f-icon-box" style="background: var(--pastel-lavender-bg); color: var(--pastel-lavender);">🎨</div>
+          <h3>Pastel Temalar & Koyu Mod</h3>
+          <p>Gözü dinlendiren 10 farklı yumuşak pastel palet arasından dilediğinizi seçin. Tam koyu mod uyumluluğu.</p>
         </div>
 
-        <div class="feature-card">
-          <div class="feature-icon">🔒</div>
-          <h3>%100 Yerel & Gizli</h3>
-          <p>Verilerin yalnızca senin telefonunda saklanır. Üyelik veya sunucuya veri aktarımı gerekmez, gizliliğin tam güvendedir.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">🌙</div>
-          <h3>Koyu ve Açık Tema</h3>
-          <p>Göz yormayan modern karanlık mod ve aydınlık tema desteği. Gece ve gündüz çalışmalarında kusursuz konfor.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">🌍</div>
-          <h3>Çoklu Dil Desteği</h3>
-          <p>Türkçe, İngilizce, Almanca, Fransızca ve Arapça dil seçenekleriyle Classly senin dilinde konuşur.</p>
+        <div class="feature-box">
+          <div class="f-icon-box" style="background: var(--pastel-rose-bg); color: var(--pastel-rose);">🔒</div>
+          <h3>%100 Yerel Veri & Gizlilik</h3>
+          <p>Verileriniz üçüncü parti sunuculara gitmez, tamamen cihazınızda saklanır. Hesap açma zorunluluğu yoktur.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Pomodoro Demo Section -->
-  <section class="pomodoro-widget-section" id="pomodoro">
-    <div class="container">
-      <div class="widget-card">
-        <div>
-          <span class="section-tag">İnteraktif Deneyim</span>
-          <h2 class="section-title" style="margin-bottom: 20px;">Pomodoro Tekniği İle Çalışma Gücünü Katla</h2>
-          <p class="section-desc" style="margin-bottom: 28px;">
-            Araştırmalar, 25 dakika odaklanmış çalışma ve 5 dakika kısa molanın zihinsel yorgunluğu azalttığını gösteriyor. Classly Pomodoro aracıyla hemen dene!
-          </p>
-          <a href="#download" class="btn-primary">Uygulamada Deneyimle</a>
-        </div>
-
-        <div class="timer-display">
-          <div class="timer-mode">🧠 ODAKLANMA SEANSI</div>
-          <div class="timer-clock" id="demo-timer-clock">25:00</div>
-          <div class="timer-controls">
-            <button class="btn-timer" id="demo-btn-start">Başlat</button>
-            <button class="btn-timer-reset" id="demo-btn-reset">Sıfırla</button>
-          </div>
-        </div>
+  <!-- CTA Banner Section -->
+  <section class="container">
+    <div class="cta-banner">
+      <div class="cta-content">
+        <img src="assets/app-icon-256.png" alt="Classly Logo" class="cta-logo">
+        <h2>Ders Çalışmayı Keyfe Dönüştürün</h2>
+        <p>Hemen Classly'yi indirin, haftanızı düzenleyin ve hedeflerinize bir adım daha yaklaşın.</p>
+        <a href="https://apps.apple.com/app/id6814609958" target="_blank" rel="noopener" class="btn-cta-appstore">
+          <svg viewBox="0 0 170 170">
+            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.73-7.98-12.09-14.7-5.99-9.23-10.6-19.78-13.82-31.63-3.23-11.85-4.84-23.01-4.84-33.48 0-14.54 3.42-26.68 10.27-36.42 6.85-9.74 15.54-14.73 26.07-14.97 4.9.11 10.42 1.34 16.56 3.69 6.13 2.34 10.09 3.57 11.88 3.69 1.48-.12 5.57-1.38 12.27-3.79 6.7-2.4 12.04-3.5 16.03-3.3 11.64.67 21.1 4.7 28.38 12.09-10.01 6.13-14.88 14.56-14.61 25.29.28 8.7 3.6 15.93 9.96 21.69 6.37 5.76 13.9 9.07 22.59 9.93-2.09 6.19-4.7 12.23-7.83 18.12zM119.22 33.3c0-7.39 2.65-14.28 7.95-20.67 5.3-6.39 11.95-10.44 19.95-12.15.22 1.25.33 2.37.33 3.35 0 7.39-2.73 14.33-8.19 20.82-5.46 6.49-12.25 10.39-20.37 11.7-.1-.98-.16-1.99-.16-3.05z"/>
+          </svg>
+          <span>App Store'dan İndir</span>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- FAQ Section -->
-  <section class="faq" id="faq">
+  <section class="section" id="faq">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Merak Edilenler</span>
+      <div class="section-head">
+        <span class="section-tag">Yardım & Sorular</span>
         <h2 class="section-title">Sıkça Sorulan Sorular</h2>
       </div>
 
       <div class="faq-list">
         <div class="faq-item">
           <button class="faq-question">
-            <span>Classly ücretli mi?</span>
-            <span class="faq-icon">▾</span>
+            <span>Classly ücretsiz mi?</span>
+            <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
-            Classly uygulamasının temel tüm özellikleri (Ders Programı, Görev Yönetimi, Pomodoro) ücretsiz olarak kullanılabilir. İsteğe bağlı gelişmiş temalar ve premium avantajlar için uygulama içi seçenekler mevcuttur.
+            <p>Evet! Ders programı oluşturma, görev ekleme ve Pomodoro odak modu gibi temel özellikler tamamen ücretsizdir. Sınırsız program profili ve özel pastel temaların kilidi için Classly Pro üyeliği mevcuttur.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question">
-            <span>Verilerim bir sunucuya yükleniyor mu?</span>
-            <span class="faq-icon">▾</span>
+            <span>Verilerim nerede saklanıyor?</span>
+            <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
-            Hayır. Classly gizlilik odaklı bir uygulamadır. Oluşturduğunuz ders programı, görevler ve kişisel ayarlar yalnızca cihazınızın yerel hafızasında (AsyncStorage) saklanır.
+            <p>Gizliliğinize saygı duyuyoruz. Girdiğiniz dersler, ödevler ve çalışma seansları hiçbir harici sunucuya iletilmeden sadece kendi cihazınızın yerel depolama alanında saklanır.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question">
-            <span>Hesap veya üyelik açmam gerekiyor mu?</span>
-            <span class="faq-icon">▾</span>
+            <span>Uygulama hangi dilleri destekliyor?</span>
+            <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
-            Hayır, Classly'yi indirdiğiniz anda herhangi bir e-posta veya kayıt formu doldurmadan hemen kullanmaya başlayabilirsiniz.
+            <p>Classly; Türkçe, İngilizce, Almanca, Fransızca ve tam sağdan-sola (RTL) destekli Arapça dahil olmak üzere 5 farklı dili ana dili gibi destekler.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question">
-            <span>Hangi platformlarda kullanılabilir?</span>
-            <span class="faq-icon">▾</span>
+            <span>Aboneliğimi nasıl iptal ederim veya geri yüklerim?</span>
+            <span class="faq-chevron">▾</span>
           </button>
           <div class="faq-answer">
-            Classly hem iOS (iPhone / iPad) hem de Android cihazlarla tam uyumludur.
+            <p>Abonelikleriniz doğrudan Apple hesabınıza bağlıdır. Apple Kimliği abonelik ayarlarınızdan dilediğiniz zaman yönetebilir, cihaz değiştirdiğinizde uygulama içindeki "Geri Yükle" butonuyla anında yeniden aktif edebilirsiniz.</p>
           </div>
         </div>
       </div>
@@ -262,40 +254,54 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-info">
+      <div class="footer-top">
+        <div class="footer-brand">
           <a href="./index.html" class="brand">
-            <div class="brand-icon"><img src="app-icon.png" alt="Classly" width="38" height="38" style="width: 38px; height: 38px; border-radius: 10px; object-fit: cover; display: block;"></div>
+            <div class="brand-icon">
+              <img src="assets/app-icon-256.png" alt="Classly" width="40" height="40">
+            </div>
             <span class="brand-name">Classly</span>
           </a>
-          <p>Öğrenciler için geliştirilmiş ders programı, görev takip ve Pomodoro odaklanma asistanı.</p>
+          <p>Öğrenciler için minimal, modern ve göz yormayan ders & odaklanma asistanı.</p>
         </div>
 
-        <div class="footer-col">
-          <h4>Hızlı Bağlantılar</h4>
-          <ul>
-            <li><a href="#features">Özellikler</a></li>
-            <li><a href="#pomodoro">Pomodoro</a></li>
-            <li><a href="#faq">Sıkça Sorulan Sorular</a></li>
-          </ul>
-        </div>
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h5>Gezinti</h5>
+            <ul>
+              <li><a href="#features">Özellikler</a></li>
+              <li><a href="#showcase">Ekranlar</a></li>
+              <li><a href="#faq">SSS</a></li>
+              <li><a href="https://apps.apple.com/app/id6814609958" target="_blank" rel="noopener">App Store</a></li>
+            </ul>
+          </div>
 
-        <div class="footer-col">
-          <h4>Yasal & İletişim</h4>
-          <ul>
-            <li><a href="./privacy.html">Gizlilik Politikası</a></li>
-            <li><a href="./terms.html">Kullanım Koşulları</a></li>
-            <li><a href="mailto:contact@classlyapp.github.io">contact@classlyapp.github.io</a></li>
-          </ul>
+          <div class="footer-col">
+            <h5>Yasal</h5>
+            <ul>
+              <li><a href="./privacy.html">Gizlilik Politikası</a></li>
+              <li><a href="./terms.html">Kullanım Koşulları</a></li>
+              <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple EULA</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>İletişim & Destek</h5>
+            <ul>
+              <li><a href="mailto:contact@classlyapp.github.io">contact@classlyapp.github.io</a></li>
+              <li><a href="https://github.com/classlyapp" target="_blank" rel="noopener">GitHub Organizasyonu</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; <span id="year">2026</span> Classly (classlyapp.github.io). Tüm hakları saklıdır.</p>
+        <p>&copy; <span id="year">2026</span> Classly. Tüm hakları saklıdır.</p>
+        <p>Geliştirici: Classly Team · Apple App Store</p>
       </div>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=2026"></script>
 </body>
 </html>

@@ -1,110 +1,99 @@
-// Classly Website Interactive JS Logic - classlyapp.github.io
-
+// Classly 2026 Interactive Website Logic
 document.addEventListener('DOMContentLoaded', () => {
-  // Navbar scroll background effect
-  const navbar = document.querySelector('.navbar');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  });
-
-  // Mobile Menu Toggle
+  // 1. Mobile Menu Toggle
   const menuToggle = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
+
   if (menuToggle && navLinks) {
     menuToggle.addEventListener('click', () => {
-      const isFlex = navLinks.style.display === 'flex';
-      navLinks.style.display = isFlex ? 'none' : 'flex';
-      if (!isFlex) {
-        navLinks.style.flexDirection = 'column';
-        navLinks.style.position = 'absolute';
-        navLinks.style.top = '100%';
-        navLinks.style.left = '0';
-        navLinks.style.width = '100%';
-        navLinks.style.background = 'rgba(10, 10, 12, 0.95)';
-        navLinks.style.padding = '24px';
-        navLinks.style.borderBottom = '1px solid var(--border-color)';
-      }
+      navLinks.classList.toggle('open');
+      menuToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+    });
+
+    // Close when clicking any nav link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.textContent = '☰';
+      });
     });
   }
 
-  // Interactive Pomodoro Timer Widget Demo
-  let timerInterval = null;
-  let secondsLeft = 25 * 60;
-  let isRunning = false;
+  // 2. Interactive Phone Showcase Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const phoneImg = document.getElementById('phone-screen-img');
 
-  const timerClock = document.getElementById('demo-timer-clock');
-  const btnStart = document.getElementById('demo-btn-start');
-  const btnReset = document.getElementById('demo-btn-reset');
+  const screenshots = {
+    schedule: 'assets/screenshots/01_schedule.png',
+    tasks: 'assets/screenshots/02_tasks.png',
+    pomodoro: 'assets/screenshots/03_pomodoro.png',
+    weekly: 'assets/screenshots/04_weekly.png',
+    appearance: 'assets/screenshots/05_appearance.png'
+  };
 
-  function updateDisplay() {
-    if (!timerClock) return;
-    const mins = Math.floor(secondsLeft / 60);
-    const secs = secondsLeft % 60;
-    timerClock.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  }
+  let autoRotateInterval = null;
+  let activeIndex = 0;
+  const tabKeys = Object.keys(screenshots);
 
-  if (btnStart) {
-    btnStart.addEventListener('click', () => {
-      if (isRunning) {
-        clearInterval(timerInterval);
-        isRunning = false;
-        btnStart.textContent = 'Başlat';
-        btnStart.style.background = 'var(--accent-gradient)';
+  function setActiveTab(key, manual = false) {
+    if (!screenshots[key] || !phoneImg) return;
+
+    // Update active class on tab buttons
+    tabBtns.forEach(btn => {
+      if (btn.dataset.tab === key) {
+        btn.classList.add('active');
       } else {
-        isRunning = true;
-        btnStart.textContent = 'Durdur';
-        btnStart.style.background = '#EC4899';
-        timerInterval = setInterval(() => {
-          if (secondsLeft > 0) {
-            secondsLeft--;
-            updateDisplay();
-          } else {
-            clearInterval(timerInterval);
-            isRunning = false;
-            btnStart.textContent = 'Başlat';
-            alert('Pomodoro seansı tamamlandı! Harika iş!');
-          }
-        }, 1000);
+        btn.classList.remove('active');
       }
     });
+
+    // Smooth image transition
+    phoneImg.style.opacity = '0.3';
+    setTimeout(() => {
+      phoneImg.src = screenshots[key];
+      phoneImg.style.opacity = '1';
+    }, 150);
+
+    if (manual && autoRotateInterval) {
+      clearInterval(autoRotateInterval);
+    }
   }
 
-  if (btnReset) {
-    btnReset.addEventListener('click', () => {
-      clearInterval(timerInterval);
-      isRunning = false;
-      secondsLeft = 25 * 60;
-      updateDisplay();
-      if (btnStart) {
-        btnStart.textContent = 'Başlat';
-        btnStart.style.background = 'var(--accent-gradient)';
-      }
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabKey = btn.dataset.tab;
+      setActiveTab(tabKey, true);
     });
-  }
+  });
 
-  // FAQ Accordion Toggle
+  // Auto rotate tabs every 5 seconds if not clicked
+  autoRotateInterval = setInterval(() => {
+    activeIndex = (activeIndex + 1) % tabKeys.length;
+    setActiveTab(tabKeys[activeIndex], false);
+  }, 5000);
+
+  // 3. FAQ Accordion
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach(item => {
     const questionBtn = item.querySelector('.faq-question');
     if (questionBtn) {
       questionBtn.addEventListener('click', () => {
-        const isActive = item.classList.contains('active');
-        // Close all other items
-        faqItems.forEach(i => i.classList.remove('active'));
-        if (!isActive) {
-          item.classList.add('active');
+        const isOpen = item.classList.contains('open');
+
+        // Close other items
+        faqItems.forEach(otherItem => otherItem.classList.remove('open'));
+
+        // Toggle clicked item
+        if (!isOpen) {
+          item.classList.add('open');
         }
       });
     }
   });
 
-  // Dynamic Year in Footer
-  const yearElement = document.getElementById('year');
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
+  // 4. Dynamic Year
+  const yearEl = document.getElementById('year');
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
   }
 });
