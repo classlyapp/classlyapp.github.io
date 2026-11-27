@@ -1,12 +1,12 @@
 {
-  "latest_version": "1.0.0",
-  "min_required_version": "1.0.0",
-  "release_date": "2026-09-21",
+  "latest_version": "1.0.1",
+  "min_required_version": "1.0.1",
+  "release_date": "2026-11-27",
   "force_update": true,
-  "app_store_url": "https://classlyapp.github.io",
+  "app_store_url": "https://apps.apple.com/app/id6814609958",
   "play_store_url": "https://classlyapp.github.io",
   "release_notes": {
-    "tr": "Classly v1.0.0 ilk sürümüyle yayında! Ders programı, görev takibi ve Pomodoro odaklanma modu.",
-    "en": "Classly v1.0.0 initial release! Schedule, task tracking, and Pomodoro timer."
+    "tr": "Classly yeni sürümüyle yayında! Haftalık zaman çizelgesi, pastel temalar ve Pomodoro odak modu.",
+    "en": "Classly is live with a new version! Weekly timetable, pastel themes, and Pomodoro focus timer."
   }
 }
